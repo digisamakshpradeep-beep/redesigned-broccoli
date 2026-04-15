@@ -1,0 +1,178 @@
+---- Minecraft Crash Report ----
+// Hey, that tickles! Hehehe!
+
+Time: 2026-04-12 13:57:53
+Description: Exception in server tick loop
+
+java.lang.NullPointerException: Cannot invoke "java.lang.Comparable.compareTo(Object)" because "pivot" is null
+	at java.base/java.util.ComparableTimSort.binarySort(ComparableTimSort.java:262) ~[?:?] {}
+	at java.base/java.util.ComparableTimSort.sort(ComparableTimSort.java:189) ~[?:?] {}
+	at java.base/java.util.Arrays.sort(Arrays.java:1104) ~[?:?] {re:mixin}
+	at java.base/java.util.Arrays.sort(Arrays.java:1298) ~[?:?] {re:mixin}
+	at java.base/java.util.ArrayList.sortRange(ArrayList.java:1817) ~[?:?] {re:mixin}
+	at java.base/java.util.ArrayList.sort(ArrayList.java:1810) ~[?:?] {re:mixin}
+	at java.base/java.util.Collections.sort(Collections.java:145) ~[?:?] {re:mixin}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.nbt.StringTagVisitor.visitCompound(StringTagVisitor.java:111) ~[server-1.21.1-20240808.144430-srg.jar%23193!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.nbt.CompoundTag.accept(CompoundTag.java:554) ~[server-1.21.1-20240808.144430-srg.jar%23193!/:?] {re:mixin,re:computing_frames,re:classloading,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.nbt.StringTagVisitor.visit(StringTagVisitor.java:15) ~[server-1.21.1-20240808.144430-srg.jar%23193!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.nbt.Tag.getAsString(Tag.java:50) ~[server-1.21.1-20240808.144430-srg.jar%23193!/:?] {re:computing_frames,re:classloading,re:mixin}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.nbt.CompoundTag.toString(CompoundTag.java:479) ~[server-1.21.1-20240808.144430-srg.jar%23193!/:?] {re:mixin,re:computing_frames,re:classloading,pl:mixin:A}
+	at TRANSFORMER/carryon@2.2.4/tschipp.carryon.CarryOnCommon.potionLevel(CarryOnCommon.java:211) ~[carryon-neoforge-1.21.1-2.2.4.4.jar%23200!/:2.2.4.4] {re:classloading}
+	at TRANSFORMER/carryon@2.2.4/tschipp.carryon.CarryOnCommon.onCarryTick(CarryOnCommon.java:136) ~[carryon-neoforge-1.21.1-2.2.4.4.jar%23200!/:2.2.4.4] {re:classloading}
+	at TRANSFORMER/carryon@2.2.4/tschipp.carryon.events.CommonEvents.onServerTick(CommonEvents.java:181) ~[carryon-neoforge-1.21.1-2.2.4.4.jar%23200!/:2.2.4.4] {re:classloading}
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:360) ~[bus-8.0.5.jar%2362!/:?] {}
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:328) ~[bus-8.0.5.jar%2362!/:?] {}
+	at TRANSFORMER/neoforge@21.1.225/net.neoforged.neoforge.event.EventHooks.fireServerTickPost(EventHooks.java:1020) ~[neoforge-21.1.225-universal.jar%23194!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:943) ~[server-1.21.1-20240808.144430-srg.jar%23193!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:xaeroworldmap.mixins.json:MixinMinecraftServer from mod xaeroworldmap,pl:mixin:APP:balm.neoforge.mixins.json:MinecraftServerMixin from mod balm,pl:mixin:APP:ponder-common.mixins.json:accessor.MinecraftServerAccessor from mod ponder,pl:mixin:APP:xaerohud.mixins.json:MixinMinecraftServer from mod xaerominimap,pl:mixin:APP:lootr-common.mixins.json:accessor.AccessorMixinMinecraftServer from mod lootr,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:707) [server-1.21.1-20240808.144430-srg.jar%23193!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:xaeroworldmap.mixins.json:MixinMinecraftServer from mod xaeroworldmap,pl:mixin:APP:balm.neoforge.mixins.json:MinecraftServerMixin from mod balm,pl:mixin:APP:ponder-common.mixins.json:accessor.MinecraftServerAccessor from mod ponder,pl:mixin:APP:xaerohud.mixins.json:MixinMinecraftServer from mod xaerominimap,pl:mixin:APP:lootr-common.mixins.json:accessor.AccessorMixinMinecraftServer from mod lootr,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267) [server-1.21.1-20240808.144430-srg.jar%23193!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:xaeroworldmap.mixins.json:MixinMinecraftServer from mod xaeroworldmap,pl:mixin:APP:balm.neoforge.mixins.json:MinecraftServerMixin from mod balm,pl:mixin:APP:ponder-common.mixins.json:accessor.MinecraftServerAccessor from mod ponder,pl:mixin:APP:xaerohud.mixins.json:MixinMinecraftServer from mod xaerominimap,pl:mixin:APP:lootr-common.mixins.json:accessor.AccessorMixinMinecraftServer from mod lootr,pl:mixin:A}
+	at java.base/java.lang.Thread.run(Thread.java:1474) [?:?] {}
+
+
+A detailed walkthrough of the error, its code path and all known details is as follows:
+---------------------------------------------------------------------------------------
+
+-- System Details --
+Details:
+	Minecraft Version: 1.21.1
+	Minecraft Version ID: 1.21.1
+	Operating System: Linux (amd64) version 6.8.0-1044-azure
+	Java Version: 25.0.1, Microsoft
+	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode, sharing), Microsoft
+	Memory: 3494181080 bytes (3332 MiB) / 6467616768 bytes (6168 MiB) up to 15032385536 bytes (14336 MiB)
+	CPUs: 4
+	Processor Vendor: AuthenticAMD
+	Processor Name: AMD EPYC 7763 64-Core Processor
+	Identifier: AuthenticAMD Family 25 Model 1 Stepping 1
+	Microarchitecture: Zen 3
+	Frequency (GHz): -0.00
+	Number of physical packages: 1
+	Number of physical CPUs: 2
+	Number of logical CPUs: 4
+	Graphics card #0 name: unknown
+	Graphics card #0 vendor: unknown
+	Graphics card #0 VRAM (MiB): 0.00
+	Graphics card #0 deviceId: unknown
+	Graphics card #0 versionInfo: unknown
+	Virtual memory max (MiB): 7997.94
+	Virtual memory used (MiB): 10601.06
+	Swap memory total (MiB): 0.00
+	Swap memory used (MiB): 0.00
+	Space in storage for jna.tmpdir (MiB): <path not set>
+	Space in storage for org.lwjgl.system.SharedLibraryExtractPath (MiB): <path not set>
+	Space in storage for io.netty.native.workdir (MiB): <path not set>
+	Space in storage for java.io.tmpdir (MiB): available: 111600.36, total: 120377.56
+	Space in storage for workdir (MiB): available: 19564.21, total: 32077.81
+	JVM Flags: 2 total; -Xmx14G -Xms2G
+	Server Running: true
+	Player Count: 2 / 20; [ServerPlayer['devgamerz27'/52, l='ServerLevel[world]', x=6180.48, y=65.25, z=13038.32], ServerPlayer['BestJaat'/566, l='ServerLevel[world]', x=6180.74, y=67.00, z=13065.58]]
+	Active Data Packs: create:dynamic_data, vanilla, mod_data, mod/mowziesmobs (incompatible), mod/kuma_api (incompatible), mod/owo, mod/geckolib, mod/createdeco (incompatible), mod/jei (incompatible), mod/xaerolib (incompatible), mod/mekanism, mod/mechanicals, mod/sophisticatedcore (incompatible), mod/waystones (incompatible), mod/villagernames, mod/structory, mod/xaeroworldmap (incompatible), mod/neoforge, mod/glitchcore (incompatible), mod/structuresplus, mod/sophisticatedbackpacks (incompatible), mod/createdieselgenerators (incompatible), mod/mekanismgenerators, mod/balm (incompatible), mod/carryon (incompatible), mod/grandpower, mod/fzzy_config, mod/mob_grinding_utils (incompatible), mod/refinedstorage (incompatible), mod/konkrete (incompatible), mod/athena, mod/ironchest, mod/emi (incompatible), mod/emi_loot, mod/craftable_spawner, mod/industrialforegoing (incompatible), mod/voicechat,voicechat_api (incompatible), mod/terrablender (incompatible), mod/fabric_api_base, mod/titanium, mod/create_ultimate_factory, mod/jade (incompatible), mod/ironfurnaces, mod/ohthetreesyoullgrow (incompatible), mod/corgilib (incompatible), mod/biomeswevegone, mod/forgeconfigapiport (incompatible), mod/kotlinforforge (incompatible), mod/pipez (incompatible), mod/flywheel (incompatible), mod/ponder (incompatible), mod/create (incompatible), mod/create_mechanical_extruder (incompatible), mod/create_mechanical_chicken (incompatible), mod/create_mechanical_spawner, mod/curios (incompatible), mod/xaerominimap (incompatible), mod/gravestone (incompatible), mod/collective, mod/camera (incompatible), mod/securitycraft, mod/oreexcavation (incompatible), mod/industrialupgrade (incompatible), mod/powerutils (incompatible), mod/reactorplus (incompatible), mod/simplyquarries (incompatible), mod/darkbindings, mod/elevatorid, mod/gobber2, mod/quantumgenerators (incompatible), mod/wateringcan (incompatible), mod/mekanismtools, mod/emi_enchanting, mod/architectury (incompatible), mod/ftblibrary (incompatible), mod/oritech, mod/ftbteams (incompatible), mod/ftbchunks (incompatible), mod/lootr, mod/diamondvein (incompatible), mod/mcwfurnitures (incompatible), mod/darksmelting, mod/refinedstorage_jei_integration (incompatible), mod/jadeaddons (incompatible), mod/infinitetrading, mod/createaddition (incompatible)
+	Available Data Packs: bundle, trade_rebalance, vanilla, mod/architectury (incompatible), mod/athena, mod/balm (incompatible), mod/biomeswevegone, mod/camera (incompatible), mod/carryon (incompatible), mod/collective, mod/corgilib (incompatible), mod/craftable_spawner, mod/create (incompatible), mod/create_mechanical_chicken (incompatible), mod/create_mechanical_extruder (incompatible), mod/create_mechanical_spawner, mod/create_ultimate_factory, mod/createaddition (incompatible), mod/createdeco (incompatible), mod/createdieselgenerators (incompatible), mod/curios (incompatible), mod/darkbindings, mod/darksmelting, mod/diamondvein (incompatible), mod/elevatorid, mod/emi (incompatible), mod/emi_enchanting, mod/emi_loot, mod/fabric_api_base, mod/flywheel (incompatible), mod/forgeconfigapiport (incompatible), mod/ftbchunks (incompatible), mod/ftblibrary (incompatible), mod/ftbteams (incompatible), mod/fzzy_config, mod/geckolib, mod/glitchcore (incompatible), mod/gobber2, mod/grandpower, mod/gravestone (incompatible), mod/industrialforegoing (incompatible), mod/industrialupgrade (incompatible), mod/infinitetrading, mod/ironchest, mod/ironfurnaces, mod/jade (incompatible), mod/jadeaddons (incompatible), mod/jei (incompatible), mod/konkrete (incompatible), mod/kotlinforforge (incompatible), mod/kuma_api (incompatible), mod/lootr, mod/mcwfurnitures (incompatible), mod/mechanicals, mod/mekanism, mod/mekanismgenerators, mod/mekanismtools, mod/mob_grinding_utils (incompatible), mod/mowziesmobs (incompatible), mod/neoforge, mod/ohthetreesyoullgrow (incompatible), mod/oreexcavation (incompatible), mod/oritech, mod/owo, mod/pipez (incompatible), mod/ponder (incompatible), mod/powerutils (incompatible), mod/quantumgenerators (incompatible), mod/reactorplus (incompatible), mod/refinedstorage (incompatible), mod/refinedstorage_jei_integration (incompatible), mod/securitycraft, mod/simplyquarries (incompatible), mod/sophisticatedbackpacks (incompatible), mod/sophisticatedcore (incompatible), mod/structory, mod/structuresplus, mod/terrablender (incompatible), mod/titanium, mod/villagernames, mod/voicechat,voicechat_api (incompatible), mod/wateringcan (incompatible), mod/waystones (incompatible), mod/xaerolib (incompatible), mod/xaerominimap (incompatible), mod/xaeroworldmap (incompatible), mod_data, create:dynamic_data, mod/lootr:datapacks/lootr_no_advancements, mod/lootr:datapacks/lootr_no_suspicious_blocks
+	Enabled Feature Flags: minecraft:vanilla
+	World Generation: Stable
+	World Seed: 32000027
+	Is Modded: Definitely; Server brand changed to 'neoforge'
+	Type: Dedicated Server (map_server.txt)
+	ModLauncher: 11.0.5+main.901c6ea8
+	ModLauncher launch target: forgeserver
+	ModLauncher services: 
+		sponge-mixin-0.15.2+mixin.0.8.7.jar mixin PLUGINSERVICE 
+		loader-4.0.42.jar slf4jfixer PLUGINSERVICE 
+		loader-4.0.42.jar runtime_enum_extender PLUGINSERVICE 
+		at-modlauncher-10.0.1.jar accesstransformer PLUGINSERVICE 
+		loader-4.0.42.jar runtimedistcleaner PLUGINSERVICE 
+		modlauncher-11.0.5.jar mixin TRANSFORMATIONSERVICE 
+		modlauncher-11.0.5.jar fml TRANSFORMATIONSERVICE 
+	FML Language Providers: 
+		kotlinforforge@5.11.0
+		javafml@4.0
+		lowcodefml@4.0
+		minecraft@4.0
+	Mod List: 
+		architectury-13.0.8-neoforge.jar                  |Architectury                  |architectury                  |13.0.8              |Manifest: NOSIGNATURE
+		athena-neoforge-1.21-4.0.2.jar                    |Athena                        |athena                        |4.0.2               |Manifest: NOSIGNATURE
+		balm-neoforge-1.21.1-21.0.56.jar                  |Balm                          |balm                          |21.0.56             |Manifest: NOSIGNATURE
+		camera-neoforge-1.21.1-1.0.21.jar                 |Camera Mod                    |camera                        |1.21.1-1.0.21       |Manifest: NOSIGNATURE
+		carryon-neoforge-1.21.1-2.2.4.4.jar               |Carry On                      |carryon                       |2.2.4               |Manifest: NOSIGNATURE
+		collective-1.21.1-8.17.jar                        |Collective                    |collective                    |8.17                |Manifest: NOSIGNATURE
+		Corgilib-NeoForge-1.21.1-5.0.0.9.jar              |CorgiLib                      |corgilib                      |5.0.0.9             |Manifest: NOSIGNATURE
+		Craftable Spawner and Spawn Eggs (1.21.1 H version|Craftable Spawner             |craftable_spawner             |1.0.0               |Manifest: NOSIGNATURE
+		create-1.21.1-6.0.9.jar                           |Create                        |create                        |6.0.9               |Manifest: NOSIGNATURE
+		createaddition-1.5.10.jar                         |Create Crafts & Additions     |createaddition                |1.5.10              |Manifest: NOSIGNATURE
+		createdeco-2.1.2.jar                              |Create Deco                   |createdeco                    |2.1.2               |Manifest: NOSIGNATURE
+		createdieselgenerators-1.21.1-1.3.11.jar          |Create Diesel Generators      |createdieselgenerators        |1.21.1-1.3.11       |Manifest: NOSIGNATURE
+		create_mechanical_chicken-1.21.1-1.3.3-6.0.6.jar  |Create Mechanical Chicken     |create_mechanical_chicken     |1.21.1-1.3.3-6.0.6  |Manifest: NOSIGNATURE
+		create_mechanical_extruder-1.21.1-2.2.0-6.0.8.jar |Create Mechanical Extruder    |create_mechanical_extruder    |1.21.1-2.2.0-6.0.8  |Manifest: NOSIGNATURE
+		create_mechanical_spawner-1.21.1-1.3.0-6.0.8.jar  |Create: Mechanical spawner    |create_mechanical_spawner     |1.3.0-6.0.8         |Manifest: NOSIGNATURE
+		create_ultimate_factory-2.2.3-neoforge-1.21.1.jar |Create: Ultimate Factory      |create_ultimate_factory       |2.2.3               |Manifest: NOSIGNATURE
+		curios-neoforge-9.5.1+1.21.1.jar                  |Curios API                    |curios                        |9.5.1+1.21.1        |Manifest: NOSIGNATURE
+		darkbindings-neoforge-1.21-1.5.4.jar              |DarkBindings                  |darkbindings                  |1.5.4               |Manifest: NOSIGNATURE
+		darksmelting-neoforge-1.21-1.1.7.jar              |DarkSmelting                  |darksmelting                  |1.1.7               |Manifest: NOSIGNATURE
+		diamondvein-1.21.1-1.2.jar                        |Diamond Vein                  |diamondvein                   |1.2                 |Manifest: NOSIGNATURE
+		elevatorid-neoforge-1.21.1-1.11.4.jar             |ElevatorMod                   |elevatorid                    |1.21.1-1.11.4       |Manifest: NOSIGNATURE
+		emi-1.1.22+1.21.1+neoforge.jar                    |EMI                           |emi                           |1.1.22+1.21.1+neofor|Manifest: NOSIGNATURE
+		emi_enchanting-0.1.2+1.21+neoforge.jar            |EMI Enchanting                |emi_enchanting                |0.1.2+1.21+neoforge |Manifest: NOSIGNATURE
+		emi_loot-0.7.9%2B1.21%2Bneoforge.jar              |EMI Loot                      |emi_loot                      |0.7.9+1.21+neoforge |Manifest: NOSIGNATURE
+		flywheel-neoforge-1.21.1-1.0.6.jar                |Flywheel                      |flywheel                      |1.0.6               |Manifest: NOSIGNATURE
+		ForgeConfigAPIPort-v21.1.6-1.21.1-NeoForge.jar    |Forge Config API Port         |forgeconfigapiport            |21.1.6              |Manifest: NOSIGNATURE
+		fabric-api-base-0.4.42+d1308dedd1.jar             |Forgified Fabric API Base     |fabric_api_base               |0.4.42+d1308dedd1   |Manifest: NOSIGNATURE
+		ftb-chunks-neoforge-2101.1.14.jar                 |FTB Chunks                    |ftbchunks                     |2101.1.14           |Manifest: NOSIGNATURE
+		ftb-library-neoforge-2101.1.31.jar                |FTB Library                   |ftblibrary                    |2101.1.31           |Manifest: NOSIGNATURE
+		ftb-teams-neoforge-2101.1.10.jar                  |FTB Teams                     |ftbteams                      |2101.1.10           |Manifest: NOSIGNATURE
+		fzzy_config-0.7.6+1.21+neoforge.jar               |Fzzy Config                   |fzzy_config                   |0.7.6+1.21+neoforge |Manifest: NOSIGNATURE
+		geckolib-neoforge-1.21.1-4.8.4.jar                |GeckoLib 4                    |geckolib                      |4.8.4               |Manifest: NOSIGNATURE
+		GlitchCore-neoforge-1.21.1-2.1.0.0.jar            |GlitchCore                    |glitchcore                    |2.1.0.0             |Manifest: NOSIGNATURE
+		Gobber-NeoForge-1.21.1-2.10.15.jar                |Gobber for NeoForge           |gobber2                       |2.10.15             |Manifest: NOSIGNATURE
+		GrandPower-3.0.2.jar                              |Grand Power                   |grandpower                    |3.0.2               |Manifest: NOSIGNATURE
+		gravestone-neoforge-1.21.1-1.0.35.jar             |Gravestone Mod                |gravestone                    |1.21.1-1.0.35       |Manifest: NOSIGNATURE
+		industrialforegoing-1.21-3.6.38.jar               |Industrial Foregoing          |industrialforegoing           |1.21-3.6.38         |Manifest: NOSIGNATURE
+		IndustrialUpgrade-1.21.1-3.3.2.35.jar             |Industrial Upgrade            |industrialupgrade             |3.3.2.35            |Manifest: NOSIGNATURE
+		infinitetrading-1.21.1-4.6.jar                    |Infinite Trading              |infinitetrading               |4.6                 |Manifest: NOSIGNATURE
+		ironchest-1.21-neoforge-16.0.7.jar                |Iron Chests                   |ironchest                     |1.21-neoforge-16.0.7|Manifest: NOSIGNATURE
+		ironfurnaces-neoforge-1.21.1-4.3.2.jar            |Iron Furnaces                 |ironfurnaces                  |4.3.2               |Manifest: NOSIGNATURE
+		Jade-1.21.1-NeoForge-15.10.5.jar                  |Jade                          |jade                          |15.10.5+neoforge    |Manifest: NOSIGNATURE
+		JadeAddons-1.21.1-NeoForge-6.1.0.jar              |Jade Addons                   |jadeaddons                    |6.1.0+neoforge      |Manifest: NOSIGNATURE
+		jei-1.21.1-neoforge-19.27.0.340.jar               |Just Enough Items             |jei                           |19.27.0.340         |Manifest: NOSIGNATURE
+		konkrete_neoforge_1.9.9_MC_1.21.jar               |Konkrete                      |konkrete                      |1.9.9               |Manifest: NOSIGNATURE
+		thedarkcolour.kffmod-5.11.0.jar                   |Kotlin For Forge              |kotlinforforge                |5.11.0              |Manifest: NOSIGNATURE
+		kuma-api-neoforge-21.0.7+1.21.jar                 |KumaAPI                       |kuma_api                      |21.0.7              |Manifest: NOSIGNATURE
+		lootr-neoforge-1.21.1-1.11.37.118.jar             |Lootr                         |lootr                         |1.21.1-1.11.37.118  |Manifest: NOSIGNATURE
+		mcw-furniture-3.4.1-mc1.21.1neoforge.jar          |Macaw's Furniture             |mcwfurnitures                 |3.4.1               |Manifest: NOSIGNATURE
+		mechanicals-1.21.1-1.1.0.jar                      |Mechanicals Lib               |mechanicals                   |1.1.0               |Manifest: NOSIGNATURE
+		Mekanism-1.21.1-10.7.19.85.jar                    |Mekanism                      |mekanism                      |10.7.19             |Manifest: NOSIGNATURE
+		MekanismGenerators-1.21.1-10.7.19.85.jar          |Mekanism: Generators          |mekanismgenerators            |10.7.19             |Manifest: NOSIGNATURE
+		MekanismTools-1.21.1-10.7.19.85.jar               |Mekanism: Tools               |mekanismtools                 |10.7.19             |Manifest: NOSIGNATURE
+		server-1.21.1-20240808.144430-srg.jar             |Minecraft                     |minecraft                     |1.21.1              |Manifest: NOSIGNATURE
+		mob_grinding_utils-1.1.10+mc1.21.1.jar            |Mob Grinding Utils            |mob_grinding_utils            |1.1.10+mc1.21.1     |Manifest: NOSIGNATURE
+		mowziesmobs-1.21.1-1.8.2.jar                      |Mowzie's Mobs                 |mowziesmobs                   |1.8.2               |Manifest: NOSIGNATURE
+		neoforge-21.1.225-universal.jar                   |NeoForge                      |neoforge                      |21.1.225            |Manifest: NOSIGNATURE
+		Oh-The-Biomes-Weve-Gone-NeoForge-2.5.5.jar        |Oh The Biomes We've Gone      |biomeswevegone                |2.5.5               |Manifest: NOSIGNATURE
+		Oh-The-Trees-Youll-Grow-neoforge-1.21.1-5.3.0.jar |Oh The Trees You'll Grow      |ohthetreesyoullgrow           |5.3.0               |Manifest: NOSIGNATURE
+		OreExcavation-NeoForge-1.21.1-1.16.43.jar         |OreExcavation                 |oreexcavation                 |1.16.43             |Manifest: c4:30:39:dd:35:16:ee:5a:f1:1e:93:a0:ab:b3:75:7f:09:bd:68:20:da:32:8c:17:52:08:42:ed:9c:bc:e1:cb
+		oritech-neoforge-1.21.1-1.1.0.jar                 |Oritech                       |oritech                       |1.1.0               |Manifest: NOSIGNATURE
+		owo-lib-neoforge-0.12.15.5-beta.1+1.21.jar        |oωo                           |owo                           |0.12.15.5-beta.1+1.2|Manifest: NOSIGNATURE
+		pipez-neoforge-1.21.1-1.2.19.jar                  |Pipez                         |pipez                         |1.21.1-1.2.19       |Manifest: NOSIGNATURE
+		ponder-neoforge-1.0.81+mc1.21.1.jar               |Ponder                        |ponder                        |1.0.81+mc1.21.1     |Manifest: NOSIGNATURE
+		Power Utilities-1.3.jar                           |Power Utils                   |powerutils                    |1.4                 |Manifest: NOSIGNATURE
+		Quantum%20Generators-1.4.jar                      |Quantum Generators            |quantumgenerators             |1.4                 |Manifest: NOSIGNATURE
+		reactorplus-1.21.1-1.1.jar                        |Reactor Plus                  |reactorplus                   |1.1                 |Manifest: NOSIGNATURE
+		refinedstorage-neoforge-2.0.1.jar                 |Refined Storage               |refinedstorage                |2.0.1               |Manifest: NOSIGNATURE
+		refinedstorage-jei-integration-neoforge-1.0.0.jar |Refined Storage - JEI Integrat|refinedstorage_jei_integration|1.0.0               |Manifest: NOSIGNATURE
+		[1.21.1] SecurityCraft v1.10.1.jar                |SecurityCraft                 |securitycraft                 |1.10.1              |Manifest: NOSIGNATURE
+		voicechat-neoforge-1.21.1-2.6.16.jar              |Simple Voice Chat             |voicechat                     |1.21.1-2.6.16       |Manifest: NOSIGNATURE
+		Simply Quarries-1.3.jar                           |Simply Quarries               |simplyquarries                |1.3                 |Manifest: NOSIGNATURE
+		sophisticatedbackpacks-1.21.1-3.25.37.1646.jar    |Sophisticated Backpacks       |sophisticatedbackpacks        |3.25.37             |Manifest: NOSIGNATURE
+		sophisticatedcore-1.21.1-1.4.23.1664.jar          |Sophisticated Core            |sophisticatedcore             |1.4.23              |Manifest: NOSIGNATURE
+		Structory_26.1_v1.3.16.jar                        |Structory                     |structory                     |1.3.16              |Manifest: NOSIGNATURE
+		structures%2B-1.6-all.jar                         |Structures+                   |structuresplus                |1.5                 |Manifest: NOSIGNATURE
+		TerraBlender-neoforge-1.21.1-4.1.0.8.jar          |TerraBlender                  |terrablender                  |4.1.0.8             |Manifest: NOSIGNATURE
+		titanium-1.21-4.0.42.jar                          |Titanium                      |titanium                      |4.0.42              |Manifest: NOSIGNATURE
+		villagernames-1.21.1-8.2.jar                      |Villager Names                |villagernames                 |8.2                 |Manifest: NOSIGNATURE
+		Watering Can-1.0.jar                              |Watering Can                  |wateringcan                   |1.0                 |Manifest: NOSIGNATURE
+		waystones-neoforge-1.21.1-21.1.29.jar             |Waystones                     |waystones                     |21.1.29             |Manifest: NOSIGNATURE
+		xaerominimap-neoforge-1.21.1-25.3.10.jar          |Xaero's Minimap               |xaerominimap                  |25.3.10             |Manifest: NOSIGNATURE
+		xaeroworldmap-neoforge-1.21.1-1.40.11.jar         |Xaero's World Map             |xaeroworldmap                 |1.40.11             |Manifest: NOSIGNATURE
+		xaerolib-neoforge-1.21.1-1.1.0.jar                |XaeroLib                      |xaerolib                      |1.1.0               |Manifest: NOSIGNATURE
+	Crash Report UUID: 92ed9dbe-7f6c-4eb6-9f6a-84b3d9656bff
+	FML: 4.0.42
+	NeoForge: 21.1.225

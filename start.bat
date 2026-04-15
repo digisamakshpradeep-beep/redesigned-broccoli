@@ -1,0 +1,1 @@
+java -Xmx16G -Xms2G -jar server.jar nogui
